@@ -731,145 +731,6 @@ This made the code easier to read, understand, test, debug and maintain.
 Going forward, I will apply this principle when writing and reviewing code to make sure each function has a clear purpose and does not handle unnecessary responsibilities.
 
 
-# Clean Code: Comments and Documentation Best Practices
-
-## 1. Introduction
-
-Writing clean code is not just about making code work. It is also about making it easy for other developers to understand, maintain, and update.
-
-Good comments and documentation help explain the purpose of code, especially when the logic is complex or when there are important decisions behind an implementation.
-
-However, comments should not be used to explain every line of code. Code should be written clearly enough that developers can understand most of it without needing additional explanations.
-
-## 2. Best Practices for Writing Comments and Documentation
-
-Some important practices I learned are:
-
-- **Explain the purpose, not the obvious:** Comments should explain why something is happening rather than simply repeating what the code already says.
-- **Use meaningful names:** Choose clear names for functions, variables, and parameters so that the code is self-explanatory.
-- **Keep comments short and relevant:** Comments should be simple, accurate, and easy to understand.
-- **Update comments when code changes:** Outdated comments can confuse developers and lead to incorrect assumptions.
-- **Document complex logic:** If a function contains complicated calculations, business rules, or unexpected behaviour, explain the reasoning behind it.
-- **Avoid unnecessary comments:** Do not add comments to every line when the code is already easy to understand.
-- **Use documentation for reusable functions:** Explain what a function does, its parameters, return value, and any important limitations.
-
-## 3. Example: Poorly Commented Code vs Improved Code
-
-### Before: Poorly Written Code
-
-```javascript
-// Calculates something
-function calc(a, b, c) {
-    // Multiply
-    let x = a * b;
-
-    // Subtract
-    let y = x - c;
-
-    return y;
-}
-```
-
-### What is wrong with this example?
-
-- The function name `calc` does not explain what the function calculates.
-- The parameters `a`, `b`, and `c` do not describe the information they represent.
-- The comments "Multiply" and "Subtract" only repeat what the code is already doing.
-- There is no explanation of the actual purpose of the calculation.
-
-### After: Improved Code with Meaningful Names and Comments
-
-```javascript
-/**
- * Calculates the total profit from product sales.
- *
- * @param {number} sellingPrice - Price of one product.
- * @param {number} quantity - Number of products sold.
- * @param {number} totalCost - Total cost of the products sold.
- * @returns {number} The total profit from the sales.
- */
-function calculateProfit(sellingPrice, quantity, totalCost) {
-    // Calculate the total revenue generated from product sales.
-    const totalRevenue = sellingPrice * quantity;
-
-    // Subtract the total cost to determine the actual profit.
-    const profit = totalRevenue - totalCost;
-
-    return profit;
-}
-```
-
-### What improved?
-
-- The function name `calculateProfit` clearly explains its purpose.
-- Meaningful parameter names make the inputs easier to understand.
-- The documentation explains what the function does, its parameters, and its return value.
-- The inline comments explain the intention behind the calculations rather than simply repeating the code.
-- Descriptive variable names make the implementation easier to read and maintain.
-
-For example, if the selling price is $50, the quantity is 10, and the total cost is $300, the function calculates:
-
-- Total revenue = $50 × 10 = $500
-- Total profit = $500 − $300 = $200
-
-This example shows that good variable names and meaningful comments work together to improve code readability.
-
-## 4. When Should You Add Comments?
-
-I should add comments when the code contains complex logic, business rules, or decisions that are not immediately clear from reading the implementation.
-
-Comments are also useful when explaining why a particular approach was chosen, documenting important limitations, or warning developers about something that should not be changed without understanding its impact.
-
-For example, if a system skips certain records because of a specific business requirement, a comment can explain why those records are excluded.
-
-```javascript
-// Skip inactive customers because only active accounts
-// are eligible for the monthly billing process.
-if (!customer.isActive) {
-    continue;
-}
-```
-
-This comment explains the business reason behind the condition rather than repeating what the code does.
-
-## 5. When Should You Avoid Comments and Improve the Code Instead?
-
-I should avoid adding comments when they simply describe something that is already obvious from the code. Instead, I should improve the code by using meaningful variable names, clear function names, and simpler logic.
-
-For example, instead of writing:
-
-```javascript
-// Check if the user is old enough
-if (age >= 18) {
-    // Allow access
-}
-```
-
-I can make the code clearer by using a descriptive variable:
-
-```javascript
-const isEligibleForAccess = age >= 18;
-
-if (isEligibleForAccess) {
-    // Grant access
-}
-```
-
-The improved version is easier to understand without needing comments that repeat the implementation.
-
-I learned that comments should add information that the code cannot communicate clearly on its own. If I need several comments to explain a simple function, I should first consider whether I can simplify or restructure the code.
-
-## 6. My Key Learnings
-
-Through this task, I learned that writing clean code is not only about choosing the correct logic but also about making the implementation understandable for other developers.
-
-I also understood that comments are most useful when they explain the reason behind a decision, complex behaviour, or business requirement. They should not replace clear code or meaningful naming.
-
-As a QA professional, I believe readable code and useful documentation also make testing easier because developers and testers can understand the expected behaviour, identify potential issues, and maintain the application more effectively.
-
-Going forward, I will focus on writing self-explanatory code, adding meaningful comments where necessary, and keeping documentation accurate and up to date.
-
-
 # Clean Code: Error Handling and Edge Cases
 
 ## 1. Research: Strategies for Handling Errors and Edge Cases
@@ -979,3 +840,548 @@ Using Guard Clauses and early returns improves code readability by handling inva
 ## Conclusion
 
 This task helped me improve my understanding of clean code practices, especially error handling, input validation, and Guard Clauses. I learned that handling errors properly makes code more readable, maintainable, and reliable. It also helps prevent unexpected behaviour and makes it easier for developers and QA engineers to identify and resolve issues.
+
+
+# Commenting and Documentation
+
+## 1. Best Practices for Writing Comments and Documentation
+
+Comments and documentation are important parts of writing clean and maintainable code. They help developers understand the purpose of the code, especially when working on complex logic or business requirements.
+
+After researching best practices, I learned that good comments should explain why something is done rather than simply describing what the code is doing.
+
+### Best Practices
+
+- Use meaningful variable and function names.
+- Write comments that explain the reason behind a decision.
+- Keep comments short, clear, and easy to understand.
+- Avoid comments that repeat what the code already explains.
+- Update comments whenever the code changes.
+- Use comments to explain complex logic, business rules, and technical limitations.
+- Document functions, parameters, and return values when necessary.
+- Write documentation that helps other developers understand how to use the code.
+
+For example, this comment is unnecessary:
+
+```python
+# Add 1 to the counter
+counter += 1
+```
+
+The code already explains what it does.
+
+A better example is:
+
+```python
+# Retry the request because the external service may temporarily fail.
+retry_request()
+```
+
+This comment explains why the action is necessary.
+
+## 2. Example of Poorly Commented Code
+
+The following example calculates the final price of a product after applying a discount.
+
+### Before: Poorly Commented Code
+
+```python
+def calculate_price(price, discount):
+    # Set total
+    total = price
+
+    # Check discount
+    if discount > 0:
+        # Calculate discount
+        total = total - (total * discount / 100)
+
+    # Return total
+    return total
+```
+
+### Problems with the Comments
+
+1. The comment `Set total` simply repeats the code.
+2. The comment `Check discount` does not explain anything useful.
+3. The comment `Calculate discount` describes an obvious calculation.
+4. The comment `Return total` is unnecessary.
+5. The function does not explain its purpose, parameters, or return value.
+
+These comments make the code longer without making it easier to understand.
+
+## 3. Improved Code with Useful Comments and Documentation
+
+### After: Improved Code
+
+```python
+def calculate_price(price, discount):
+    """
+    Calculate the final product price after applying
+    a percentage discount.
+
+    Args:
+        price: Original product price.
+        discount: Discount percentage between 0 and 100.
+
+    Returns:
+        Final price after applying the discount.
+    """
+    if discount > 0:
+        # Apply the discount before returning the final price.
+        price = price - (price * discount / 100)
+
+    return price
+```
+
+### Why This Version Is Better
+
+- The function name clearly explains its purpose.
+- The docstring explains what the function does.
+- The parameters and return value are documented.
+- The inline comment explains the purpose of the operation.
+- Unnecessary comments have been removed.
+- The code is easier to understand and maintain.
+
+### Example Usage
+
+```python
+original_price = 200
+discount_percentage = 20
+
+final_price = calculate_price(
+    original_price,
+    discount_percentage
+)
+
+print(final_price)
+```
+
+Output:
+
+```text
+160.0
+```
+
+The original price is 200. After applying a 20% discount, the final price becomes 160.
+
+## 4. When Should You Add Comments?
+
+I should add comments when they provide useful information that cannot easily be understood from the code itself.
+
+### 1. Explaining Business Rules
+
+```python
+# Orders can only be cancelled within 24 hours of purchase.
+if hours_since_purchase <= 24:
+    cancel_order()
+```
+
+The comment explains the business requirement behind the condition.
+
+### 2. Explaining Complex Logic
+
+```python
+# Binary search is used because the list is sorted.
+index = binary_search(sorted_records, target)
+```
+
+The comment explains why this approach was selected.
+
+### 3. Explaining Unusual Technical Decisions
+
+```python
+# Retry because the external service may return a temporary error.
+retry_request()
+```
+
+This helps future developers understand why the retry is necessary.
+
+### 4. Documenting Functions
+
+```python
+def get_user_by_id(user_id):
+    """
+    Retrieve a user from the database using their unique ID.
+
+    Args:
+        user_id: Unique identifier of the user.
+
+    Returns:
+        The matching user, or None if no user exists.
+    """
+```
+
+Function documentation helps other developers understand how to use the function.
+
+### 5. Documenting Assumptions
+
+```python
+# This function assumes all dates are provided in UTC.
+def calculate_expiry_date(created_at):
+    ...
+```
+
+This is useful because timezone assumptions can affect application behaviour.
+
+### 6. Writing Useful TODO Comments
+
+```python
+# TODO: Replace this temporary mock with the real payment API
+# before enabling payments in production.
+```
+
+A useful TODO explains what needs to be done and why.
+
+## 5. When Should You Avoid Comments and Improve the Code Instead?
+
+Sometimes comments indicate that the code itself is difficult to understand.
+
+Instead of adding more comments, I should first try to make the code simpler and clearer.
+
+### Example 1: Unclear Variable Names
+
+Bad:
+
+```python
+# Calculate the final amount
+x = p - (p * d / 100)
+```
+
+Better:
+
+```python
+final_price = original_price - (
+    original_price * discount_percentage / 100
+)
+```
+
+Meaningful variable names make the code easier to understand without comments.
+
+### Example 2: Unnecessary Comments
+
+Bad:
+
+```python
+# Loop through all users
+for user in users:
+    # Print the user name
+    print(user.name)
+```
+
+Better:
+
+```python
+for user in users:
+    print(user.name)
+```
+
+The code is already clear, so the comments are unnecessary.
+
+### Example 3: Complicated Conditions
+
+Bad:
+
+```python
+# Check if the user can access the report
+if user.is_active and user.role == "admin" and not user.is_blocked:
+    open_report()
+```
+
+Better:
+
+```python
+def can_access_report(user):
+    return (
+        user.is_active
+        and user.role == "admin"
+        and not user.is_blocked
+    )
+
+if can_access_report(user):
+    open_report()
+```
+
+The function name explains the purpose of the condition and makes the code easier to reuse and test.
+
+### Example 4: Outdated Comments
+
+Bad:
+
+```python
+# Apply a 10% discount
+price = price - (price * 0.20)
+```
+
+The comment says 10%, but the code applies a 20% discount.
+
+Better:
+
+```python
+discount_percentage = 20
+discount_amount = price * discount_percentage / 100
+final_price = price - discount_amount
+```
+
+The improved code is clearer and avoids misleading comments.
+
+## 6. Reflection: What I Learned
+
+### What I Learned
+
+While researching comments and documentation, I learned that comments are not supposed to explain every line of code. Their main purpose is to help other developers understand information that is not obvious from the code itself.
+
+I learned that good comments should explain the reason behind a decision, especially when the code contains complex logic, business rules, technical limitations, or unusual behaviour.
+
+For example, writing a comment such as `# Add 1 to the counter` before `counter += 1` is unnecessary because the code already explains what it does. However, explaining why a counter needs to be increased in a particular situation can be helpful.
+
+I also realised that meaningful variable names, clear function names, and simple code can reduce the need for comments. Instead of writing long comments to explain confusing code, I should first try to improve the code's readability.
+
+### When Should You Add Comments?
+
+I should add comments when they provide useful information that cannot easily be understood from the code.
+
+Some situations where comments are helpful include:
+
+- Explaining business rules or requirements.
+- Describing complex algorithms or calculations.
+- Explaining why a particular technical approach was selected.
+- Documenting important assumptions or limitations.
+- Warning developers about unusual behaviour that should not be changed.
+- Providing useful information about functions, classes, parameters, and return values.
+
+For example, if an application only allows a user to cancel an order within 24 hours, a comment explaining this business rule can help another developer understand why the time limit exists.
+
+I should also use documentation to explain how a function or module is intended to be used, especially when it will be reused by other developers.
+
+### When Should You Avoid Comments and Improve the Code?
+
+I should avoid adding comments when they simply repeat what the code is doing.
+
+Instead, I should focus on improving the code by:
+
+- Using meaningful variable and function names.
+- Breaking complicated functions into smaller functions.
+- Removing unnecessary code.
+- Simplifying complicated conditions.
+- Avoiding duplicate logic.
+- Keeping the code organised and readable.
+
+I should also avoid leaving outdated comments because they can confuse developers and cause mistakes. Whenever code changes, I should review the related comments and documentation to make sure they are still correct.
+
+### My Reflection as a QA Engineer
+
+As a QA engineer, I understand that clear comments and documentation are important for maintaining good software quality. When code is easy to understand, it becomes easier to review, test, debug, and maintain.
+
+For example, when working with automated test scripts, a useful comment can explain why a particular test requires specific test data or why a certain waiting condition is necessary. However, comments should not replace proper assertions, meaningful test names, or well-structured test code.
+
+I also learned that documentation should be written for future developers and team members who may not be familiar with the project.
+
+Overall, I learned that good documentation is not about writing more comments. It is about writing meaningful comments that add value, keeping documentation accurate, and making the code itself as clear as possible.
+
+## 7. Git Commands: Commit and Push Changes
+
+After completing my changes in clean_code.md, I will use the following Git commands.
+
+### Step 1: Check My Current Branch
+
+```bash
+git branch
+```
+
+### Step 2: Check My Changes
+
+```bash
+git status
+```
+
+### Step 3: Review My Changes
+
+```bash
+git diff
+```
+
+### Step 4: Stage My File
+
+```bash
+git add clean_code.md
+```
+
+### Step 5: Commit My Changes
+
+```bash
+git commit -m "docs: add commenting and documentation reflection"
+```
+
+### Step 6: Push My Branch to GitHub
+
+```bash
+git push origin HEAD
+```
+
+### Step 7: Verify My Changes
+
+I will open my GitHub repository and check that:
+
+- My changes are on the correct branch.
+- The clean_code.md file contains my updated reflection.
+- My commit appears in the branch history.
+
+If required, I will create a pull request from my task branch into the target branch.
+
+## 8. Final Conclusion
+
+This task helped me understand that comments and documentation are important for writing clean, readable, and maintainable code.
+
+The most important lesson I learned is that comments should explain why the code does something, rather than simply repeating what the code is doing.
+
+As a QA engineer, I will apply these practices when writing automated test scripts, reviewing code, documenting test cases, and collaborating with developers.
+
+
+# Clean Code: Comments and Documentation Best Practices
+
+## 1. Introduction
+
+Writing clean code is not just about making code work. It is also about making it easy for other developers to understand, maintain, and update.
+
+Good comments and documentation help explain the purpose of code, especially when the logic is complex or when there are important decisions behind an implementation.
+
+However, comments should not be used to explain every line of code. Code should be written clearly enough that developers can understand most of it without needing additional explanations.
+
+## 2. Best Practices for Writing Comments and Documentation
+
+Some important practices I learned are:
+
+- **Explain the purpose, not the obvious:** Comments should explain why something is happening rather than simply repeating what the code already says.
+- **Use meaningful names:** Choose clear names for functions, variables, and parameters so that the code is self-explanatory.
+- **Keep comments short and relevant:** Comments should be simple, accurate, and easy to understand.
+- **Update comments when code changes:** Outdated comments can confuse developers and lead to incorrect assumptions.
+- **Document complex logic:** If a function contains complicated calculations, business rules, or unexpected behaviour, explain the reasoning behind it.
+- **Avoid unnecessary comments:** Do not add comments to every line when the code is already easy to understand.
+- **Use documentation for reusable functions:** Explain what a function does, its parameters, return value, and any important limitations.
+
+## 3. Example: Poorly Commented Code vs Improved Code
+
+### Before: Poorly Written Code
+
+```javascript
+// Calculates something
+function calc(a, b, c) {
+    // Multiply
+    let x = a * b;
+
+    // Subtract
+    let y = x - c;
+
+    return y;
+}
+```
+
+### What is wrong with this example?
+
+- The function name `calc` does not explain what the function calculates.
+- The parameters `a`, `b`, and `c` do not describe the information they represent.
+- The comments "Multiply" and "Subtract" only repeat what the code is already doing.
+- There is no explanation of the actual purpose of the calculation.
+
+### After: Improved Code with Meaningful Names and Comments
+
+```javascript
+/**
+ * Calculates the total profit from product sales.
+ *
+ * @param {number} sellingPrice - Price of one product.
+ * @param {number} quantity - Number of products sold.
+ * @param {number} totalCost - Total cost of the products sold.
+ * @returns {number} The total profit from the sales.
+ */
+function calculateProfit(sellingPrice, quantity, totalCost) {
+    // Calculate the total revenue generated from product sales.
+    const totalRevenue = sellingPrice * quantity;
+
+    // Subtract the total cost to determine the actual profit.
+    const profit = totalRevenue - totalCost;
+
+    return profit;
+}
+```
+
+### What improved?
+
+- The function name `calculateProfit` clearly explains its purpose.
+- Meaningful parameter names make the inputs easier to understand.
+- The documentation explains what the function does, its parameters, and its return value.
+- The inline comments explain the intention behind the calculations rather than simply repeating the code.
+- Descriptive variable names make the implementation easier to read and maintain.
+
+For example, if the selling price is $50, the quantity is 10, and the total cost is $300, the function calculates:
+
+- Total revenue = $50 × 10 = $500
+- Total profit = $500 − $300 = $200
+
+This example shows that good variable names and meaningful comments work together to improve code readability.
+
+
+### When Should You Add Comments?
+
+I should add comments when the code contains information that is not immediately obvious to another developer. Comments are useful for explaining why a particular approach is used, describing edge cases, or clarifying non-obvious business rules. For example, if a system only allows users to cancel an order within 24 hours, a comment can explain the reason behind this restriction. I should also document complex logic and important technical decisions to help future developers understand and maintain the code.
+
+### When Should You Avoid Comments and Improve the Code Instead?
+
+I should avoid comments when they simply repeat what the code is already doing. Instead of adding comments to explain unclear code, I should improve it by using meaningful variable and function names, breaking large functions into smaller ones, and simplifying complicated logic. For example, replacing `calc(a, b, c)` with `calculateProfit(sellingPrice, quantity, totalCost)` makes the purpose of the function much clearer without needing an additional comment. Clear and readable code is better than relying on too many comments.
+
+
+## 4. When Should You Add Comments?
+
+I should add comments when the code contains complex logic, business rules, or decisions that are not immediately clear from reading the implementation.
+
+Comments are also useful when explaining why a particular approach was chosen, documenting important limitations, or warning developers about something that should not be changed without understanding its impact.
+
+For example, if a system skips certain records because of a specific business requirement, a comment can explain why those records are excluded.
+
+```javascript
+// Skip inactive customers because only active accounts
+// are eligible for the monthly billing process.
+if (!customer.isActive) {
+    continue;
+}
+```
+
+This comment explains the business reason behind the condition rather than repeating what the code does.
+
+## 5. When Should You Avoid Comments and Improve the Code Instead?
+
+I should avoid adding comments when they simply describe something that is already obvious from the code. Instead, I should improve the code by using meaningful variable names, clear function names, and simpler logic.
+
+For example, instead of writing:
+
+```javascript
+// Check if the user is old enough
+if (age >= 18) {
+    // Allow access
+}
+```
+
+I can make the code clearer by using a descriptive variable:
+
+```javascript
+const isEligibleForAccess = age >= 18;
+
+if (isEligibleForAccess) {
+    // Grant access
+}
+```
+
+The improved version is easier to understand without needing comments that repeat the implementation.
+
+I learned that comments should add information that the code cannot communicate clearly on its own. If I need several comments to explain a simple function, I should first consider whether I can simplify or restructure the code.
+
+## 6. My Key Learnings
+
+Through this task, I learned that writing clean code is not only about choosing the correct logic but also about making the implementation understandable for other developers.
+
+I also understood that comments are most useful when they explain the reason behind a decision, complex behaviour, or business requirement. They should not replace clear code or meaningful naming.
+
+As a QA professional, I believe readable code and useful documentation also make testing easier because developers and testers can understand the expected behaviour, identify potential issues, and maintain the application more effectively.
+
+Going forward, I will focus on writing self-explanatory code, adding meaningful comments where necessary, and keeping documentation accurate and up to date.
+
