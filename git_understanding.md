@@ -251,3 +251,84 @@ A good PR should have a clear title and description explaining what was changed 
 ### 3. What did I learn from reviewing an open-source PR?
 
 By reviewing an open-source PR, I learned how developers communicate through comments, share suggestions and request changes. I understood that code reviews are an important part of software development because they help identify problems and improve code quality before merging changes.
+
+
+# Understanding Git Branching and Code Reviews
+
+## 1. Why is pushing directly to main problematic?
+
+Pushing directly to the `main` branch can be risky because `main` usually contains the stable version of the project.
+
+If developers push changes without testing or reviewing them, bugs can be introduced into the project. This might break existing features and affect other developers working on the same application.
+
+It also means that other team members do not get an opportunity to review the code before it becomes part of the main project.
+
+For example, if I accidentally introduce a bug and push it directly to `main`, the application might stop working correctly for other team members.
+
+That is why developers should create separate branches and get their changes reviewed before merging them into `main`.
+
+## 2. How do branches help with reviewing code?
+
+Branches allow developers to work on different tasks independently without affecting the main project.
+
+For example, if I am working on a new feature, I can create a separate branch called `feature/login-page` and make my changes there.
+
+Branches help with code reviews because:
+
+- Developers can work independently.
+- Changes can be committed separately.
+- Team members can review the code through a Pull Request.
+- Other developers can suggest improvements.
+- Bugs can be identified before merging changes into `main`.
+
+Once the changes are reviewed and approved, they can be merged into the main branch.
+
+This makes teamwork safer and keeps the project organised.
+
+## 3. What happens if two people edit the same file on different branches?
+
+When two developers edit the same file on different branches, Git keeps their changes separate.
+
+For example, Developer A works on a login feature, while Developer B works on a registration feature. Both developers make changes to the same file on their own branches.
+
+When they try to merge their changes, Git may automatically combine them if they edited different parts of the file.
+
+However, if both developers change the same lines differently, Git may report a merge conflict.
+
+A merge conflict means Git cannot automatically decide which changes should be kept.
+
+To resolve it, developers need to:
+
+1. Open the file containing the conflict.
+2. Review both developers' changes.
+3. Decide which changes to keep or combine them.
+4. Remove the conflict markers.
+5. Save the file.
+6. Test the changes.
+7. Commit the resolved changes.
+
+This helps prevent important code from being accidentally overwritten.
+
+## 4. What I learned
+
+I learned that Git branching is important for maintaining code quality and working effectively as a team.
+
+Creating a separate branch allows developers to make changes without affecting the main project. Commits help track changes, while pushing branches to GitHub allows other team members to access and review the work.
+
+I also learned that Pull Requests provide an opportunity for developers to review code, identify bugs, share feedback, and approve changes before merging them into `main`.
+
+As a QA Engineer, I understand that this process is important because changes should be reviewed and tested before becoming part of the main application.
+
+Overall, Git branching makes software development safer, more organised, and easier for teams to manage.
+
+## 5. Branching Task – Practical Implementation
+
+For this task, I created a new Git branch called `feature/git-understanding` to practise working with branches instead of making changes directly to `main`.
+
+On this branch, I created and updated the `git_understanding.md` file with documentation explaining Git branching, code reviews, and merge conflicts. I committed the changes using Git with a descriptive commit message.
+
+## 6. Verifying Changes on the Main Branch
+
+After committing my changes, I switched back to the `main` branch using `git switch main`.
+
+I checked the repository and confirmed that my new changes to `git_understanding.md` were not present on `main`. This helped me understand that changes committed to a separate branch do not automatically affect the main branch.
